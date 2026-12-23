@@ -15,6 +15,9 @@ const categories = ["Dashboard", "Automation", "Python", "SQL", "Other"];
 // Projects appear in this order. To add one, copy a { ... } block and edit it.
 //   id:      unique, no spaces (used in the project page's link)
 //   image:   put the file in the "images" folder using this exact name (16:9 looks best)
+//   powerbi: paste your Power BI link or embed code between the two backticks: `paste here`
+//            (in Power BI: File > Embed report > Publish to web)
+//            Delete this line to show the image on the project page instead.
 //   details: each line in quotes becomes a paragraph on the project page
 //   link:    optional web address of the live project or code
 const projects = [
@@ -26,6 +29,7 @@ const projects = [
     tags: ["Power BI", "DAX"],
     date: "2026",
     image: "sales-dashboard.png",
+    powerbi: ``,
     details: [
       "Sample text: describe the problem you were solving and who it was for.",
       "Explain what you built and how you did it.",
@@ -41,6 +45,7 @@ const projects = [
     tags: ["Power Automate", "Excel"],
     date: "2026",
     image: "report-automation.png",
+    powerbi: ``,
     details: ["Sample text: describe this project here."],
     link: "",
   },
@@ -52,6 +57,7 @@ const projects = [
     tags: ["Python", "pandas"],
     date: "2026",
     image: "data-cleaning.png",
+    powerbi: ``,
     details: ["Sample text: describe this project here."],
     link: "",
   },
@@ -63,6 +69,7 @@ const projects = [
     tags: ["SQL", "PostgreSQL"],
     date: "2026",
     image: "customer-analysis.png",
+    powerbi: ``,
     details: ["Sample text: describe this project here."],
     link: "",
   },
@@ -74,6 +81,7 @@ const projects = [
     tags: ["Power BI", "Excel"],
     date: "2025",
     image: "hr-dashboard.png",
+    powerbi: ``,
     details: ["Sample text: describe this project here."],
     link: "",
   },
@@ -85,6 +93,7 @@ const projects = [
     tags: ["Power Automate", "Outlook"],
     date: "2025",
     image: "invoice-automation.png",
+    powerbi: ``,
     details: ["Sample text: describe this project here."],
     link: "",
   },
@@ -96,6 +105,7 @@ const projects = [
     tags: ["Python", "scikit-learn"],
     date: "2025",
     image: "sales-forecast.png",
+    powerbi: ``,
     details: ["Sample text: describe this project here."],
     link: "",
   },

@@ -22,6 +22,35 @@ function picture(project) {
   return box;
 }
 
+// Accepts a plain link or the full <iframe> embed code. Returns "" if there is no valid link.
+function embedUrl(value) {
+  const text = value.trim();
+  const match = text.match(/\ssrc=["']([^"']+)["']/i);
+  const address = (match ? match[1] : text).replaceAll("&amp;", "&");
+  return /^https:\/\/\S+$/i.test(address) ? address : "";
+}
+
+// Shows the live Power BI report, or a placeholder until a link is added.
+function report(project) {
+  const box = el("div", "picture embed");
+  const url = embedUrl(project.powerbi);
+  if (url) {
+    const frame = el("iframe");
+    frame.title = `${project.title} (Power BI report)`;
+    frame.allowFullscreen = true;
+    frame.src = url;
+    box.append(frame);
+  } else {
+    const placeholder = el("div", "placeholder");
+    const help = project.powerbi.trim()
+      ? "This link doesn't work. It should start with https://"
+      : "Paste your link into the powerbi line for this project in projects.js";
+    placeholder.append(el("strong", "", "Power BI report placeholder"), el("span", "", help));
+    box.append(placeholder);
+  }
+  return box;
+}
+
 function tagList(project) {
   const list = el("ul", "tags");
   project.tags.forEach((tag) => list.append(el("li", "", tag)));
@@ -77,7 +106,7 @@ function showProject(main) {
     return;
   }
   document.title = `${project.title} | ${profile.name}`;
-  main.append(el("h1", "", project.title), el("p", "meta", `${project.category}, ${project.date}`), tagList(project), picture(project));
+  main.append(el("h1", "", project.title), el("p", "meta", `${project.category}, ${project.date}`), tagList(project), project.powerbi === undefined ? picture(project) : report(project));
   project.details.forEach((text) => main.append(el("p", "", text)));
   if (project.link) {
     const link = el("a", "button", "Open project");
