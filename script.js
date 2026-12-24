@@ -22,24 +22,41 @@ function picture(project) {
   return box;
 }
 
-// Accepts a plain link or the full <iframe> embed code. Returns "" if there is no valid link.
+// Accepts a plain link, an <iframe> embed code, or a Tableau Public embed code.
+// Returns "" if there is no valid link.
 function embedUrl(value) {
-  const text = value.trim();
-  const match = text.match(/\ssrc=["']([^"']+)["']/i);
-  const address = (match ? match[1] : text).replaceAll("&amp;", "&");
+  const code = new DOMParser().parseFromString(value, "text/html");
+  const tableau = code.querySelector('.tableauPlaceholder param[name="name"]');
+  if (tableau) {
+    return `https://public.tableau.com/views/${tableau.getAttribute("value")}?:showVizHome=no&:embed=y`;
+  }
+  const frame = code.querySelector("iframe");
+  const address = frame ? frame.getAttribute("src") || "" : value.trim();
   return /^https:\/\/\S+$/i.test(address) ? address : "";
 }
 
-// Shows the live Power BI report, or a placeholder until a link is added.
+// Tableau dashboards have a fixed size, which is written in their embed code.
+function useTableauSize(box, value) {
+  const widths = [...value.matchAll(/style\.width='(\d+px)'/g)];
+  const heights = [...value.matchAll(/style\.height='(\d+px)'/g)];
+  if (!widths.length || !heights.length) return;
+  box.classList.add("tableau");
+  box.style.setProperty("--width", widths[0][1]);
+  box.style.setProperty("--height", heights[0][1]);
+  box.style.setProperty("--phone-height", heights[heights.length - 1][1]);
+}
+
+// Shows the live Power BI or Tableau report, or a placeholder until a link is added.
 function report(project) {
   const box = el("div", "picture embed");
   const url = embedUrl(project.powerbi);
   if (url) {
     const frame = el("iframe");
-    frame.title = `${project.title} (Power BI report)`;
+    frame.title = `${project.title} (interactive report)`;
     frame.allowFullscreen = true;
     frame.src = url;
     box.append(frame);
+    useTableauSize(box, project.powerbi);
   } else {
     const placeholder = el("div", "placeholder");
     const help = project.powerbi.trim()
