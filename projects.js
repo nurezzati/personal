@@ -1,8 +1,8 @@
 // EDIT THIS FILE to update your website. You don't need to touch the others.
 
 const profile = {
-  name: "Your Name",
-  intro: "I build dashboards, automate repetitive work, and turn raw data into answers.",
+  name: "Ezzati",
+  intro: "I build dashboards, automate repetitive work and turn raw data into answers.",
   // Leave a value as "" to hide that link.
   email: "",
   linkedin: "",
@@ -18,6 +18,8 @@ const categories = ["Dashboard", "Automation", "Python", "SQL", "Other"];
 //   powerbi: paste your Power BI link or embed code between the two backticks: `paste here`
 //            (in Power BI: File > Embed report > Publish to web)
 //            Delete this line to show the image on the project page instead.
+//   gif:     shows a GIF on the project page. Put the file in the "images" folder using this
+//            exact name. The card on the first page still uses "image".
 //   details: each line in quotes becomes a paragraph on the project page
 //   link:    optional web address of the live project or code
 const projects = [
@@ -212,6 +214,53 @@ const projects = [
     powerbi: `<div class='tableauPlaceholder' id='viz1798096502444' style='position: relative'><noscript><a href='#'><img alt='Dashboard 1 ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Fa&#47;Factorydowntimedashboard_17980116930050&#47;Dashboard1&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='Factorydowntimedashboard_17980116930050&#47;Dashboard1' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Fa&#47;Factorydowntimedashboard_17980116930050&#47;Dashboard1&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>                <script type='text/javascript'>                    var divElement = document.getElementById('viz1798096502444');                    var vizElement = divElement.getElementsByTagName('object')[0];                    if ( divElement.offsetWidth > 800 ) { vizElement.style.width='1000px';vizElement.style.height='827px';} else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='1000px';vizElement.style.height='827px';} else { vizElement.style.width='100%';vizElement.style.height='727px';}                     var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>`,
     details: [
       "Sample text: compares downtime across manufacturing sites and pinpoints high-risk equipment such as laser cutters and welders.",
+      "Replace this text with the problem you were solving, how you built it, and the result.",
+    ],
+    link: "",
+  },
+
+  // ---------- Automation projects ----------
+  {
+    id: "commentary-tracker",
+    title: "Commentary Tracker",
+    category: "Automation",
+    summary: "Sample text: runs on a schedule, checks an Excel table and builds a summary of the matching rows.",
+    tags: ["Power Automate", "Excel"],
+    date: "2026",
+    image: "13a. commentary.png",
+    gif: "13b. commentary.gif",
+    details: [
+      "Sample text: describe what starts the flow, what it checks, and who receives the result.",
+      "Replace this text with the problem you were solving, how you built it, and the result.",
+    ],
+    link: "",
+  },
+  {
+    id: "labour-productivity-monitor",
+    title: "Labour Productivity Performance Monitor",
+    category: "Automation",
+    summary: "Sample text: describe what this automation monitors.",
+    tags: ["Add your tools"],
+    date: "2026",
+    image: "14a. labour.png",
+    gif: "14b. labour.gif",
+    details: [
+      "Sample text: describe what the monitor checks, how often it runs, and what happens next.",
+      "Replace this text with the problem you were solving, how you built it, and the result.",
+    ],
+    link: "",
+  },
+  {
+    id: "customer-analysis-pipeline",
+    title: "Customer Analysis Pipeline",
+    category: "Automation",
+    summary: "Sample text: describe what this pipeline does with customer data.",
+    tags: ["Add your tools"],
+    date: "2026",
+    image: "15a. customer.png",
+    gif: "15b. customer.gif",
+    details: [
+      "Sample text: describe where the data comes from, how it is processed, and where it ends up.",
       "Replace this text with the problem you were solving, how you built it, and the result.",
     ],
     link: "",

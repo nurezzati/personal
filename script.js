@@ -7,17 +7,17 @@ function el(tag, className, text) {
   return node;
 }
 
-// Shows the image, or a placeholder until the file exists in /images.
-function picture(project) {
+// Shows an image or GIF, or a placeholder until the file exists in /images.
+function picture(file, label = "Image") {
   const box = el("div", "picture");
   const img = el("img");
   img.alt = "";
   img.onerror = () => {
     const placeholder = el("div", "placeholder");
-    placeholder.append(el("strong", "", "Image placeholder"), el("span", "", `images/${project.image}`));
+    placeholder.append(el("strong", "", `${label} placeholder`), el("span", "", `images/${file}`));
     img.replaceWith(placeholder);
   };
-  img.src = `images/${project.image}`;
+  img.src = `images/${encodeURIComponent(file)}`;
   box.append(img);
   return box;
 }
@@ -68,6 +68,21 @@ function report(project) {
   return box;
 }
 
+// Shows the project's GIF at its own shape, without cropping it.
+function animation(project) {
+  const box = picture(project.gif, "GIF");
+  box.classList.add("gif");
+  box.querySelector("img").alt = `Animated demo of ${project.title}`;
+  return box;
+}
+
+// Chooses what to show at the top of a project page.
+function preview(project) {
+  if (project.gif !== undefined) return animation(project);
+  if (project.powerbi !== undefined) return report(project);
+  return picture(project.image);
+}
+
 function tagList(project) {
   const list = el("ul", "tags");
   project.tags.forEach((tag) => list.append(el("li", "", tag)));
@@ -77,14 +92,14 @@ function tagList(project) {
 function card(project) {
   const article = el("article", "card");
   const body = el("div", "card-body");
-  const heading = el("h2");
+  const heading = el("h3");
   const link = el("a", "", project.title);
   link.href = `project.html?id=${encodeURIComponent(project.id)}`;
   heading.append(link);
   body.append(heading, el("p", "summary", project.summary), tagList(project));
   const footer = el("div", "card-footer");
   footer.append(el("span", "", project.category), el("span", "", project.date));
-  article.append(picture(project), body, footer);
+  article.append(picture(project.image), body, footer);
   return article;
 }
 
@@ -92,17 +107,23 @@ function showHome() {
   document.title = `${profile.name} | Portfolio`;
   document.querySelector(".intro").textContent = profile.intro;
   const tabs = document.querySelector(".tabs");
-  const grid = document.querySelector(".grid");
+  const list = document.querySelector(".project-list");
+  const used = categories.filter((c) => projects.some((p) => p.category === c));
 
   function select(category) {
     tabs.querySelectorAll("button").forEach((button) => {
       button.setAttribute("aria-pressed", String(button.textContent === category));
     });
-    const matches = projects.filter((p) => category === "All projects" || p.category === category);
-    grid.replaceChildren(...matches.map(card));
+    const shown = category === "All projects" ? used : [category];
+    list.replaceChildren(...shown.map((name) => {
+      const section = el("section");
+      const grid = el("div", "grid");
+      grid.append(...projects.filter((p) => p.category === name).map(card));
+      section.append(el("h2", "section-title", name), grid);
+      return section;
+    }));
   }
 
-  const used = categories.filter((c) => projects.some((p) => p.category === c));
   ["All projects", ...used].forEach((category) => {
     const button = el("button", "", category);
     button.type = "button";
@@ -123,7 +144,7 @@ function showProject(main) {
     return;
   }
   document.title = `${project.title} | ${profile.name}`;
-  main.append(el("h1", "", project.title), el("p", "meta", `${project.category}, ${project.date}`), tagList(project), project.powerbi === undefined ? picture(project) : report(project));
+  main.append(el("h1", "", project.title), el("p", "meta", `${project.category}, ${project.date}`), tagList(project), preview(project));
   project.details.forEach((text) => main.append(el("p", "", text)));
   if (project.link) {
     const link = el("a", "button", "Open project");
