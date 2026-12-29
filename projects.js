@@ -1,7 +1,7 @@
 // EDIT THIS FILE to update your website. You don't need to touch the others.
 
 const profile = {
-  name: "Ezzati",
+  name: "Nur Ezzati",
   intro: "I build dashboards, automate repetitive work and turn raw data into answers.",
   // Leave a value as "" to hide that link.
   email: "",
@@ -10,7 +10,7 @@ const profile = {
 };
 
 // Filter tabs, in order. Each project's category must match one of these.
-const categories = ["Dashboard", "Automation", "Python", "SQL", "Other"];
+const categories = ["Dashboard", "Automation", "Machine Learning", "Python", "SQL", "Other"];
 
 // Projects appear in this order. To add one, copy a { ... } block and edit it.
 //   id:      unique, no spaces (used in the project page's link)
@@ -20,6 +20,7 @@ const categories = ["Dashboard", "Automation", "Python", "SQL", "Other"];
 //            Delete this line to show the image on the project page instead.
 //   gif:     shows a GIF on the project page. Put the file in the "images" folder using this
 //            exact name. The card on the first page still uses "image".
+//   app:     web address of a Streamlit app, to run it inside the project page
 //   details: each line in quotes becomes a paragraph on the project page
 //   link:    optional web address of the live project or code
 const projects = [
@@ -264,5 +265,22 @@ const projects = [
       "Replace this text with the problem you were solving, how you built it, and the result.",
     ],
     link: "",
+  },
+
+  // ---------- Machine learning projects ----------
+  {
+    id: "breast-cancer-predictor",
+    title: "Breast Cancer Predictor",
+    category: "Machine Learning",
+    summary: "Predicts whether a breast mass is benign or malignant from cell nuclei measurements.",
+    tags: ["Python", "Streamlit"],
+    date: "2026",
+    image: "16. cancer.png",
+    app: "https://cancer-prediction-app-io.streamlit.app/",
+    details: [
+      "Sample text: describe the data you used, the model you chose, and how accurate it is.",
+      "Replace this text with the problem you were solving, how you built it, and the result.",
+    ],
+    link: "https://cancer-prediction-app-io.streamlit.app/",
   },
 ];

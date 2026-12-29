@@ -46,6 +46,20 @@ function useTableauSize(box, value) {
   box.style.setProperty("--phone-height", heights[heights.length - 1][1]);
 }
 
+// Shows a live Streamlit app. "embed=true" hides Streamlit's own menu.
+// "/~/+/" loads the app itself: Streamlit's normal embed page shrinks to 150px tall on computers.
+function streamlitApp(project) {
+  const box = el("div", "picture embed app");
+  const url = new URL("/~/+/", project.app);
+  url.searchParams.set("embed", "true");
+  const frame = el("iframe");
+  frame.title = `${project.title} (interactive app)`;
+  frame.allowFullscreen = true;
+  frame.src = url.href;
+  box.append(frame);
+  return box;
+}
+
 // Shows the live Power BI or Tableau report, or a placeholder until a link is added.
 function report(project) {
   const box = el("div", "picture embed");
@@ -79,6 +93,7 @@ function animation(project) {
 // Chooses what to show at the top of a project page.
 function preview(project) {
   if (project.gif !== undefined) return animation(project);
+  if (project.app) return streamlitApp(project);
   if (project.powerbi !== undefined) return report(project);
   return picture(project.image);
 }
