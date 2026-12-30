@@ -308,13 +308,13 @@ const projects = [
         title: "Database setup",
         description: "Creates the database, schema and three tables, then loads the customer, product and sales data from CSV files. Every later step uses these tables.",
         script: "https://github.com/nurezzati/Customer-Insights-and-Sales-Performance-Analysis-Using-SQL/blob/main/scripts/00_init_database.sql",
-        output: "sql-00.png",
+        output: "17a. sql.png",
       },
       {
         title: "Database exploration",
         description: "Lists every table in the database, then checks the columns and data types of the customer table. This confirms what data is available before the analysis starts.",
         script: "https://github.com/nurezzati/Customer-Insights-and-Sales-Performance-Analysis-Using-SQL/blob/main/scripts/01_database_exploration.sql",
-        output: "sql-01.png",
+        output: "17b. sql.png",
       },
       {
         title: "Dimensions exploration",
