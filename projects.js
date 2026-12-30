@@ -305,6 +305,18 @@ const projects = [
     linkText: "View all the code on GitHub",
     sqlSteps: [
       {
+        title: "Database setup",
+        description: "Creates the database, schema and three tables, then loads the customer, product and sales data from CSV files. Every later step uses these tables.",
+        script: "https://github.com/nurezzati/Customer-Insights-and-Sales-Performance-Analysis-Using-SQL/blob/main/scripts/00_init_database.sql",
+        output: "sql-00.png",
+      },
+      {
+        title: "Database exploration",
+        description: "Lists every table in the database, then checks the columns and data types of the customer table. This confirms what data is available before the analysis starts.",
+        script: "https://github.com/nurezzati/Customer-Insights-and-Sales-Performance-Analysis-Using-SQL/blob/main/scripts/01_database_exploration.sql",
+        output: "sql-01.png",
+      },
+      {
         title: "Dimensions exploration",
         description: "Lists the countries customers come from, and every category, subcategory and product. This shows how the data can be grouped in the later steps.",
         script: "https://github.com/nurezzati/Customer-Insights-and-Sales-Performance-Analysis-Using-SQL/blob/main/scripts/02_dimensions_exploration.sql",

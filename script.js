@@ -93,7 +93,7 @@ function animation(project) {
 const SQL_PARTS = new RegExp([
   "(--[^\\n]*|/\\*[\\s\\S]*?\\*/)", // comments
   "('[^']*')", // text values
-  "\\b(SELECT|TOP|DISTINCT|FROM|WHERE|WITH|AS|LEFT|RIGHT|INNER|FULL|JOIN|ON|GROUP|ORDER|PARTITION|BY|HAVING|OVER|CASE|WHEN|THEN|ELSE|END|AND|OR|NOT|NULL|IS|IN|BETWEEN|LIKE|DESC|ASC|UNION|ALL|CREATE|VIEW)\\b",
+  "\\b(SELECT|TOP|DISTINCT|FROM|WHERE|WITH|AS|LEFT|RIGHT|INNER|FULL|JOIN|ON|GROUP|ORDER|PARTITION|BY|HAVING|OVER|CASE|WHEN|THEN|ELSE|END|AND|OR|NOT|NULL|IS|IN|BETWEEN|LIKE|DESC|ASC|UNION|ALL|CREATE|VIEW|USE|GO|IF|EXISTS|BEGIN|ALTER|DROP|TRUNCATE|DATABASE|SCHEMA|TABLE|BULK|INSERT|SET)\\b",
 ].join("|"), "gi");
 
 // Colours the comments, text values and keywords in a SQL query.
@@ -258,7 +258,10 @@ function showProject(main) {
     link.href = project.link;
     main.append(link);
   }
-  if (project.sqlSteps) main.append(sqlSteps(project.sqlSteps));
+  if (project.sqlSteps) {
+    document.body.classList.add("sql-page");
+    main.append(sqlSteps(project.sqlSteps));
+  }
 }
 
 document.querySelector(".site-name").textContent = profile.name;
