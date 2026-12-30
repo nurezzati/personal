@@ -90,8 +90,100 @@ function animation(project) {
   return box;
 }
 
+const SQL_PARTS = new RegExp([
+  "(--[^\\n]*|/\\*[\\s\\S]*?\\*/)", // comments
+  "('[^']*')", // text values
+  "\\b(SELECT|TOP|DISTINCT|FROM|WHERE|WITH|AS|LEFT|RIGHT|INNER|FULL|JOIN|ON|GROUP|ORDER|PARTITION|BY|HAVING|OVER|CASE|WHEN|THEN|ELSE|END|AND|OR|NOT|NULL|IS|IN|BETWEEN|LIKE|DESC|ASC|UNION|ALL|CREATE|VIEW)\\b",
+].join("|"), "gi");
+
+// Colours the comments, text values and keywords in a SQL query.
+function highlightSql(sql) {
+  const code = el("code");
+  let position = 0;
+  for (const match of sql.matchAll(SQL_PARTS)) {
+    code.append(sql.slice(position, match.index));
+    const type = match[1] ? "sql-comment" : match[2] ? "sql-text" : "sql-keyword";
+    code.append(el("span", type, match[0]));
+    position = match.index + match[0].length;
+  }
+  code.append(sql.slice(position));
+  return code;
+}
+
+function sqlCode(sql) {
+  const box = el("div", "sql");
+  const button = el("button", "", "Copy SQL");
+  button.type = "button";
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(sql);
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "Couldn't copy";
+    }
+    setTimeout(() => { button.textContent = "Copy SQL"; }, 2000);
+  };
+  const pre = el("pre");
+  pre.tabIndex = 0;
+  pre.setAttribute("aria-label", "SQL query");
+  pre.append(highlightSql(sql));
+  box.append(button, pre);
+  return box;
+}
+
+// Loads a .sql file from GitHub through jsDelivr, because some networks block GitHub's own
+// file address. Changes made on GitHub can take up to a day or more to appear here.
+function sqlScript(address) {
+  const message = el("p", "", "Loading the code from GitHub");
+  const fileUrl = address
+    .replace("https://github.com/", "https://cdn.jsdelivr.net/gh/")
+    .replace("/blob/", "@");
+  fetch(fileUrl)
+    .then((response) => {
+      if (!response.ok) throw new Error(response.status);
+      return response.text();
+    })
+    .then((sql) => message.replaceWith(sqlCode(sql.trim())))
+    .catch(() => { message.textContent = "The code couldn't be loaded here. Use the link above to see it on GitHub."; });
+  return message;
+}
+
+// One step of a SQL project: description, script, then a screenshot of the output.
+function sqlStep(step, index) {
+  const section = el("section", "sql-step");
+  section.id = `step-${index + 1}`;
+  const link = el("a", "", decodeURIComponent(step.script.split("/").pop()));
+  link.href = step.script;
+  section.append(el("h2", "", step.title), el("p", "", step.description), link, sqlScript(step.script), el("h3", "", "Output"));
+  [].concat(step.output).forEach((file) => {
+    const output = picture(file, "Output screenshot");
+    output.classList.add("output");
+    output.querySelector("img").alt = `Query output for ${step.title}`;
+    section.append(output);
+  });
+  return section;
+}
+
+function sqlSteps(steps) {
+  const box = el("div");
+  const contents = el("nav", "contents");
+  contents.setAttribute("aria-label", "Steps in this project");
+  const list = el("ul");
+  steps.forEach((step, index) => {
+    const item = el("li");
+    const link = el("a", "", step.title);
+    link.href = `#step-${index + 1}`;
+    item.append(link);
+    list.append(item);
+  });
+  contents.append(list);
+  box.append(contents, ...steps.map(sqlStep));
+  return box;
+}
+
 // Chooses what to show at the top of a project page.
 function preview(project) {
+  if (project.sqlSteps) return "";
   if (project.gif !== undefined) return animation(project);
   if (project.app) return streamlitApp(project);
   if (project.powerbi !== undefined) return report(project);
@@ -162,10 +254,11 @@ function showProject(main) {
   main.append(el("h1", "", project.title), el("p", "meta", `${project.category}, ${project.date}`), tagList(project), preview(project));
   project.details.forEach((text) => main.append(el("p", "", text)));
   if (project.link) {
-    const link = el("a", "button", "Open project");
+    const link = el("a", "button", project.linkText || "Open project");
     link.href = project.link;
     main.append(link);
   }
+  if (project.sqlSteps) main.append(sqlSteps(project.sqlSteps));
 }
 
 document.querySelector(".site-name").textContent = profile.name;

@@ -22,7 +22,12 @@ const categories = ["Dashboard", "Automation", "Machine Learning", "Python", "SQ
 //            exact name. The card on the first page still uses "image".
 //   app:     web address of a Streamlit app, to run it inside the project page
 //   details: each line in quotes becomes a paragraph on the project page
+//   sqlSteps: shows a description, a SQL script and its output for each step.
+//            script: GitHub link to the .sql file
+//            output: screenshot of the result, in the "images" folder. For more than one,
+//                    use ["sql-05a.png", "sql-05b.png"]
 //   link:    optional web address of the live project or code
+//   linkText: optional wording for the link button
 const projects = [
   {
     id: "labour-productivity",
@@ -282,5 +287,95 @@ const projects = [
       "Replace this text with the problem you were solving, how you built it, and the result.",
     ],
     link: "https://cancer-prediction-app-io.streamlit.app/",
+  },
+
+  // ---------- SQL projects ----------
+  {
+    id: "customer-sales-sql",
+    title: "Customer Insights & Sales Performance",
+    category: "SQL",
+    summary: "Explores customer behaviour, product performance and sales trends using SQL.",
+    tags: ["SQL", "SQL Server"],
+    date: "2026",
+    image: "17. sql.png",
+    details: [
+      "This project turns raw sales, customer and product data into insights using SQL, from first exploration to customer and product reports.",
+    ],
+    link: "https://github.com/nurezzati/Customer-Insights-and-Sales-Performance-Analysis-Using-SQL",
+    linkText: "View all the code on GitHub",
+    sqlSteps: [
+      {
+        title: "Dimensions exploration",
+        description: "Lists the countries customers come from, and every category, subcategory and product. This shows how the data can be grouped in the later steps.",
+        script: "https://github.com/nurezzati/Customer-Insights-and-Sales-Performance-Analysis-Using-SQL/blob/main/scripts/02_dimensions_exploration.sql",
+        output: "sql-02.png",
+      },
+      {
+        title: "Date range exploration",
+        description: "Finds the first and last order dates and how many months of sales the data covers. It also finds the ages of the oldest and youngest customers.",
+        script: "https://github.com/nurezzati/Customer-Insights-and-Sales-Performance-Analysis-Using-SQL/blob/main/scripts/03_date_range_exploration.sql",
+        output: "sql-03.png",
+      },
+      {
+        title: "Key measures",
+        description: "Calculates the main business totals, such as sales, items sold, average price, orders, products and customers. The last query combines them into one summary report.",
+        script: "https://github.com/nurezzati/Customer-Insights-and-Sales-Performance-Analysis-Using-SQL/blob/main/scripts/04_measures_exploration.sql",
+        output: "sql-04.png",
+      },
+      {
+        title: "Magnitude analysis",
+        description: "Compares totals across groups: customers by country and gender, products and average cost by category, and revenue by category and customer. It shows where most of the business comes from.",
+        script: "https://github.com/nurezzati/Customer-Insights-and-Sales-Performance-Analysis-Using-SQL/blob/main/scripts/05_magnitude_analysis.sql",
+        output: "sql-05.png",
+      },
+      {
+        title: "Ranking analysis",
+        description: "Ranks the best and worst products by revenue, the top 10 customers, and the customers with the fewest orders. It compares a simple TOP query with a more flexible RANK() window function.",
+        script: "https://github.com/nurezzati/Customer-Insights-and-Sales-Performance-Analysis-Using-SQL/blob/main/scripts/06_ranking_analysis.sql",
+        output: "sql-06.png",
+      },
+      {
+        title: "Change over time",
+        description: "Tracks sales, customers and quantity month by month to show trends and seasonality. It does this with three different ways of grouping dates.",
+        script: "https://github.com/nurezzati/Customer-Insights-and-Sales-Performance-Analysis-Using-SQL/blob/main/scripts/07_change_over_time_analysis.sql",
+        output: "sql-07.png",
+      },
+      {
+        title: "Cumulative analysis",
+        description: "Uses window functions to build a running total of sales by year, along with a moving average price. This shows whether the business is growing over time.",
+        script: "https://github.com/nurezzati/Customer-Insights-and-Sales-Performance-Analysis-Using-SQL/blob/main/scripts/08_cumulative_analysis.sql",
+        output: "sql-08.png",
+      },
+      {
+        title: "Product performance by year",
+        description: "Compares each product's yearly sales with its own average and with the previous year. Each result is labelled as above or below average, and as an increase or decrease.",
+        script: "https://github.com/nurezzati/Customer-Insights-and-Sales-Performance-Analysis-Using-SQL/blob/main/scripts/09_performance_analysis.sql",
+        output: "sql-09.png",
+      },
+      {
+        title: "Data segmentation",
+        description: "Groups products into cost ranges, and customers into VIP, Regular and New based on their spending and history. It then counts how many fall into each group.",
+        script: "https://github.com/nurezzati/Customer-Insights-and-Sales-Performance-Analysis-Using-SQL/blob/main/scripts/10_data_segmentation.sql",
+        output: "sql-10.png",
+      },
+      {
+        title: "Part-to-whole analysis",
+        description: "Works out what percentage of total sales each product category contributes. This shows which categories the business depends on most.",
+        script: "https://github.com/nurezzati/Customer-Insights-and-Sales-Performance-Analysis-Using-SQL/blob/main/scripts/11_part_to_whole_analysis.sql",
+        output: "sql-11.png",
+      },
+      {
+        title: "Customer report",
+        description: "Combines customer details, age groups, segments and order history into one reusable view. It includes measures such as recency, average order value and average monthly spend.",
+        script: "https://github.com/nurezzati/Customer-Insights-and-Sales-Performance-Analysis-Using-SQL/blob/main/scripts/12_report_customers.sql",
+        output: "sql-12.png",
+      },
+      {
+        title: "Product report",
+        description: "Combines product details, sales performance and customer reach into one reusable view. Products are labelled High-Performer, Mid-Range or Low-Performer based on their revenue.",
+        script: "https://github.com/nurezzati/Customer-Insights-and-Sales-Performance-Analysis-Using-SQL/blob/main/scripts/13_report_products.sql",
+        output: "sql-13.png",
+      },
+    ],
   },
 ];

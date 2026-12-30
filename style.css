@@ -146,7 +146,7 @@ main.project { padding-top: 3rem; }
 .project h1 { margin: 1rem 0 .25rem; font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.2; }
 .project .meta { margin: 0 0 1rem; color: var(--muted); }
 .project .picture { margin: 2rem 0; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; }
-.project .picture:not(.embed, .gif) { max-width: 840px; } /* reports and GIFs can use the full width */
+.project .picture:not(.embed, .gif, .output) { max-width: 840px; } /* reports, GIFs and SQL output can use the full width */
 .project > p { max-width: 68ch; }
 .button {
   display: inline-block;
@@ -157,6 +157,45 @@ main.project { padding-top: 3rem; }
   color: #fff;
   text-decoration: none;
 }
+
+/* SQL projects: contents list, then description, script and output for each step */
+.project .tags + p { margin-top: 2rem; }
+.contents { max-width: 1000px; margin-top: 2.5rem; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
+.contents ul { columns: 3 220px; margin: 0; padding: 0; list-style: none; }
+.contents a { display: inline-block; padding: .25rem 0; }
+.sql-step { max-width: 1000px; margin-top: 3.5rem; scroll-margin-top: 1rem; }
+.sql-step h2 { margin: 0; font-size: 1.5rem; font-weight: 600; }
+.sql-step h3 { margin: 1.5rem 0 .5rem; font-size: 1rem; font-weight: 600; }
+.sql-step > p { max-width: 68ch; margin: .5rem 0; }
+.sql-step > a { overflow-wrap: anywhere; }
+.project .output { width: fit-content; max-width: 100%; margin: 0 0 1rem; aspect-ratio: auto; }
+.output img { position: static; display: block; width: auto; max-width: 100%; height: auto; }
+.output .placeholder { width: 1000px; max-width: 100%; height: 180px; }
+.sql { position: relative; margin-top: 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
+.sql pre {
+  max-height: 480px;
+  margin: 0;
+  padding: 3.25rem 1.25rem 1.25rem;
+  overflow: auto;
+  font: .875rem/1.6 Consolas, Menlo, monospace;
+}
+.sql button {
+  position: absolute;
+  top: .6rem;
+  right: 1.25rem;
+  padding: .25rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--card);
+  color: var(--green);
+  font: inherit;
+  font-size: .875rem;
+  cursor: pointer;
+}
+.sql button:hover { border-color: var(--green); }
+.sql-keyword { color: #0b5cad; }
+.sql-text { color: #a3341c; }
+.sql-comment { color: #59702f; }
 
 @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) {
