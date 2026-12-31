@@ -131,14 +131,28 @@ function sqlCode(sql) {
   return box;
 }
 
+// Finds the newest version (commit) of a GitHub repository, asking only once per page.
+// If GitHub can't answer, the branch name is used, which may show a copy up to a few days old.
+const latestVersions = {};
+function latestVersion(repository, branch) {
+  const key = `${repository}/${branch}`;
+  latestVersions[key] ??= fetch(`https://api.github.com/repos/${repository}/commits/${branch}`, {
+    headers: { Accept: "application/vnd.github.sha" },
+    cache: "no-cache",
+  })
+    .then((response) => (response.ok ? response.text() : branch))
+    .catch(() => branch);
+  return latestVersions[key];
+}
+
 // Loads a .sql file from GitHub through jsDelivr, because some networks block GitHub's own
-// file address. Changes made on GitHub can take up to a day or more to appear here.
+// file address.
 function sqlScript(address) {
   const message = el("p", "", "Loading the code from GitHub");
-  const fileUrl = address
-    .replace("https://github.com/", "https://cdn.jsdelivr.net/gh/")
-    .replace("/blob/", "@");
-  fetch(fileUrl)
+  const [owner, name, , branch, ...path] = address.replace("https://github.com/", "").split("/");
+  const repository = `${owner}/${name}`;
+  latestVersion(repository, branch)
+    .then((version) => fetch(`https://cdn.jsdelivr.net/gh/${repository}@${version}/${path.join("/")}`))
     .then((response) => {
       if (!response.ok) throw new Error(response.status);
       return response.text();
