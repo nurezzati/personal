@@ -152,9 +152,19 @@ function sqlScript(address) {
 function sqlStep(step, index) {
   const section = el("section", "sql-step");
   section.id = `step-${index + 1}`;
-  const link = el("a", "", decodeURIComponent(step.script.split("/").pop()));
-  link.href = step.script;
-  section.append(el("h2", "", step.title), el("p", "", step.description), link, sqlScript(step.script), el("h3", "", "Output"));
+  section.append(el("h2", "", step.title), el("p", "", step.description));
+  if (step.script) {
+    const link = el("a", "", decodeURIComponent(step.script.split("/").pop()));
+    link.href = step.script;
+    section.append(link, sqlScript(step.script));
+  } else {
+    const box = el("div", "picture output");
+    const placeholder = el("div", "placeholder");
+    placeholder.append(el("strong", "", "SQL script placeholder"), el("span", "", "Paste the GitHub link into the script line for this step in projects.js"));
+    box.append(placeholder);
+    section.append(box);
+  }
+  section.append(el("h3", "", "Output"));
   [].concat(step.output).forEach((file) => {
     const output = picture(file, "Output screenshot");
     output.classList.add("output");
@@ -187,7 +197,9 @@ function preview(project) {
   if (project.gif !== undefined) return animation(project);
   if (project.app) return streamlitApp(project);
   if (project.powerbi !== undefined) return report(project);
-  return picture(project.image);
+  const box = picture(project.image);
+  box.classList.add("gif"); // shows the whole picture, without cropping it
+  return box;
 }
 
 function tagList(project) {
