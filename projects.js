@@ -2,7 +2,7 @@
 
 const profile = {
   name: "Nur Ezzati",
-  intro: "I build dashboards, automate repetitive work and turn raw data into answers.",
+  intro: "I build dashboards, automate repetitive work and turn raw data into answers. My projects use Power BI, Tableau, SQL, Python and Power Automate, across areas such as HR, finance, sales and operations. I focus on clear, practical solutions that save time and help people make better decisions.",
   // Leave a value as "" to hide that link.
   email: "",
   linkedin: "",
@@ -394,7 +394,7 @@ const projects = [
         title: "Report retrieval",
         description: "Retrieves the finished customer and product reports from the two views created in the previous steps.",
         script: "https://github.com/nurezzati/Customer-Insights-and-Sales-Performance-Analysis-Using-SQL/blob/main/scripts/14_customers_products.sql", // paste the GitHub link to your .sql file between the quotes
-        output: "17o. sql.png",
+        output: ["17o. sql.png"], // customer report, then product report
       },
     ],
   },
