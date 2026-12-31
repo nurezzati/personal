@@ -1,4 +1,8 @@
-// Builds both pages from the content in projects.js.
+// Builds both pages from the content in projects.js and websites.js.
+
+// The Web section comes last. Its cards open the website instead of a project page.
+categories.push("Web");
+projects.push(...websites.map((site) => ({ ...site, category: "Web" })));
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -227,7 +231,13 @@ function card(project) {
   const body = el("div", "card-body");
   const heading = el("h3");
   const link = el("a", "", project.title);
-  link.href = `project.html?id=${encodeURIComponent(project.id)}`;
+  if (project.website) {
+    link.href = project.website;
+    link.target = "_blank";
+    link.rel = "noopener";
+  } else if (project.id) {
+    link.href = `project.html?id=${encodeURIComponent(project.id)}`;
+  }
   heading.append(link);
   body.append(heading, el("p", "summary", project.summary), tagList(project));
   const footer = el("div", "card-footer");
@@ -268,7 +278,7 @@ function showHome() {
 
 function showProject(main) {
   const id = new URLSearchParams(location.search).get("id");
-  const project = projects.find((p) => p.id === id);
+  const project = projects.find((p) => p.id && p.id === id);
   const back = el("a", "back", "Back to all projects");
   back.href = "index.html";
   main.append(back);
