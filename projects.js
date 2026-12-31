@@ -202,6 +202,7 @@ const projects = [
     tags: ["Excel", "Sales"],
     date: "2026",
     image: "11. maven.png",
+    powerbi: `<iframe width="402" height="346" frameborder="0" scrolling="no" src="https://brightdatasolution-my.sharepoint.com/personal/zatiworks_brightdatasolution_onmicrosoft_com/_layouts/15/Doc.aspx?sourcedoc={198197ae-02c8-4dcf-9f17-3c908141684c}&action=embedview&wdAllowInteractivity=False&wdHideGridlines=True&wdHideHeaders=True&wdDownloadButton=True&wdInConfigurator=True&wdInConfigurator=True"></iframe>`,
     details: [
       "This dashboard summarises sales for an electronics retailer: total revenue, total orders, monthly revenue, and results by product category. Users can filter by country and order date.",
       "It covers $55.8M in revenue from 26,326 orders. The view shown is filtered to Germany, where computers lead in both revenue and number of orders.",
@@ -393,7 +394,7 @@ const projects = [
         title: "Report retrieval",
         description: "Retrieves the finished customer and product reports from the two views created in the previous steps.",
         script: "https://github.com/nurezzati/Customer-Insights-and-Sales-Performance-Analysis-Using-SQL/blob/main/scripts/14_customers_products.sql", // paste the GitHub link to your .sql file between the quotes
-        output: ["17o. sql.png", "17p. sql.png"], // customer report, then product report
+        output: "17o. sql.png",
       },
     ],
   },
